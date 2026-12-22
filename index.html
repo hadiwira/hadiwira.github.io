@@ -44,6 +44,13 @@ main h2{font:var(--h2font);color:var(--head);margin:0 0 14px;line-height:1.05}
 .tl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;margin-bottom:8px}
 .tl .group{margin-top:16px}
 .tl b{font-weight:600;color:var(--head)}
+.topic h3{font-size:24px;line-height:1.25;margin-bottom:12px;text-wrap:balance}
+.topic figure{margin:22px 0 0}
+.topic figure svg{display:block;max-width:100%}
+.topic figure .wide,.topic figure .narrow{width:100%;height:auto}
+.topic figure .narrow{display:none}
+@media(max-width:520px){.topic figure .wide{display:none}.topic figure .narrow{display:block}}
+.topic figcaption{font-size:15px;line-height:1.5;margin-top:10px}
 @media(max-width:520px){.tl div{grid-template-columns:1fr;gap:0}.box{--boxpad:20px}}
 [hidden]{display:none!important}
 
@@ -101,23 +108,124 @@ html .box a{text-decoration-color:var(--acc);text-decoration-thickness:2px;text-
 
   <section id="research" data-panel hidden>
    <h2>Research</h2>
-   <div class="box">
-    <h3>Mode water and ocean heat</h3>
-    <p>How Indian Ocean Subtropical Mode Water forms and varies, and how it changes the temperature structure of the upper ocean, using Argo profiling floats.</p>
-    <h3>Marine heatwaves and productivity</h3>
-    <p>How marine heatwaves affect net primary production and coral reefs, from southwestern Sumatra to Bali, and how well productivity models perform in the North Pacific.</p>
-    <h3>Ocean carbon and ecosystems</h3>
-    <p>Ocean CO<sub>2</sub> uptake in the Arctic, and building an integrated picture of marine environments and ecosystems across the Asia-Pacific.</p>
-   </div>
-   <h2>Code</h2>
-   <div class="box">
-    <ol>
-     <li><a href="https://github.com/hadiwira/Interannual-Variability-of-IOSTMW">Interannual variability of IOSTMW</a></li>
-     <li><a href="https://github.com/hadiwira/Thick-vs-thin-IOSTMW">Thick vs thin IOSTMW</a></li>
-     <li><a href="https://github.com/hadiwira/cbpm-north-pacific">CbPM North Pacific</a></li>
-     <li><a href="https://github.com/hadiwira/Konfersi-Argo-data-processing-training">Argo data processing training</a></li>
-    </ol>
-   </div>
+   <article class="box topic">
+    <h3>Indian Ocean Subtropical Mode Water: its formation, variability, and impact</h3>
+    <p>Subtropical mode water is a thick, weakly stratified layer that originates in the deep mixed layers of winter. In the Indian Ocean, it forms just north of the Agulhas Return Current, where strong heat loss to the atmosphere drives convective mixing. In spring, the seasonal thermocline caps the layer, and the subtropical gyre carries it away below the surface. Using Argo floats, I study why its thickness varies from year to year and how this affects the upper ocean. Winter heat loss is the main control. When the layer is thick, the water above it is colder and the water below it is warmer.</p>
+    <figure>
+      <div role="img" aria-label="Vertical temperature gradient by month and pressure, from the surface to 400 dbar. A low-gradient layer lies just below the mixed layer in September. The strong seasonal thermocline covers it from November, and the layer weakens until it disappears in May.">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="mw" viewBox="0 0 1100 800" preserveAspectRatio="none">
+<path fill="#c9fff7" d="M0 20H1100V800H0z"/>
+<path fill="#a1faee" d="M300 20l258 0 14 6 3 4 10 6 15 5 55 7 45 9 120 3 11 6 38 14 31 27 15 5 20 10 14 18 9 8 6 10 17 20 4 12 15 28 59 12 41 11 0 559-1100 0 0-522 100 11 5-5 1-10-6-22-54-24-5-8-21-16-1-8-5-14-14-21 1-77 6-10 15-14 156-2 11-10 25-12 5-4 0-4 3-2 14-6z"/>
+<path fill="#54e3d4" d="M300 20l226 0 18 6-2 4 12 6 46 11 80 11 105 2 15 16 11 4 35 16 26 14 15 10 8 12 5 12 12 6 10 10 29 20 49 72 62 16 38 14 0 518-1100 0 0-462 45 10 55 21 39-9 51-16 8-6 3-14-1-8-6-10 0-10-5-20-15-30-8-12-10-10-11-8-27-14-14-12-13-16-16-10-10-12-8-16 0-20-4-12 3-12 11-18 14-14 133-2 9-12 24-12 3-2 0-4 29-8z"/>
+<path fill="#27b8ad" d="M400 20l90 0 26 6-7 4 14 6 77 15 56 7 107 2 23 14 6 6 8 14 30 12 26 12 23 16 13 16 8 20 20 10 14 14 47 56 19 27 46 17 35 18 19 13 0 475-1100 0 0-415 31 11 36 18 33 13 128-5 49-4 45-6 78-18 10-8 6-8-2-8-25-22 1-4-2-2-42-18-19-12-20-16-21-12-34-24-13-12-39-40-41-22-32-26-11-12-4-8-6-36 0-14 11-26 3-4 117-2 9-10 32-14 2-2 1-4 39-8z"/>
+<path fill="#198484" d="M400 20l45 0 12 4 15 2 3 2-2 2 38 10 122 18 108 2 25 10 13 8 6 6 10 12 5 11 59 25 9 6 11 10 16 28 5 12 10 8 26 28 25 24 32 50 7 7 29 13 44 24 9 8 9 16 9 9 0 425-1100 0 0-370 31 12 69 35 100 5 100 10 100-3 61 7 39 8 100-4 17-6 39-18 44-11 5-3 8-12 4-20-2-12 4-16-1-20-4-8-14-11-61 11-39 11-10-3-33-14-43-22-38-14-45-20-31-16-77-34-59-30-20-12-20-16-18-18-6-10-22-12-27-20-7-12-13-36 4-16 13-20 112-2 15-12 38-14 6-4 34-4 7-2 0-2z"/>
+<path fill="#153d49" d="M400 25l29 3 69 14 111 16 109 2 28 8 21 10 9 6 10 10 14 24 46 16 23 16 19 28 12 33 43 37 30 50 21 32 6 6 21 12 20 20 15 12 44 41 0 379-1100 0 0-316 24 12 40 26 36 15 100 15 57-2 71-6 72-4 55 14 45 9 100 1 44-4 27-4 11-4 4-4 7-2 7-5 65-9 16-4 19-3 7-7 0-8 11-12 1-12-7-10-27-20-6-10-10-10-3-8-7-12-4-24 2-8-1-4-3-6-9-6-10-10-34-18-100 5-21-9-79-24-56-22-21-10-23-14-100-36-26-12-26-16-21-16-16-18-11-17-11-7-12-12-18-30-3-8 6-16 15-18 106-2 13-10 24-10 48-10z"/>
+<path fill="#143742" d="M400 30l188 28 110 2 32 8 26 10 19 12 14 16 11 20 34 10 26 16 21 28 19 50 18 12 9 8 30 56 4 24 12 16 9 16 6 6 19 12 15 16 5 8 8 20 4 4 34 28 27 12 0 247-11-3-5-4-33-16-51-16-100 4-101 0-15 4-2 4-2 2 0 2 5 4 15 2 46 2 27 4-10 8-31 8-8 4 10 8 1 4-7 6-18 6 0 2 9 6 10 4 1 2-1 2-29 5-43 13-21 10-10 8-301 0-7-4-18-5-36 1-55 8-13 0-14-4-15-8 5-2 32-2 6-2-1-2-9-3-100 5-60-10-140-9 0-203 13 8 4 6 11 6 33 22 11 12 5 10 23 18 100 1 100-4 10-7 37-16 53-16 83 20 17 7 17-5 39-8 44-7 100 19 100 3 34 3 25 4 13 4 7 4 12 4-1 6 10 5 8-5 0-6 11-4 14-12-2-8-6-6-21-14-2-4-11-6-3-6-5-4-10-20-1-12-2-8 6-12 3-22 6-10 12-12 0-4-12-12 0-8-14-14-4-10-7-8-7-4-47-12-6-4-5-6-3-12 2-10-3-10-9-6-6-10-37-20-39-12-51-4-49-6-100-25-30-9-37-16-33-19-77-23-23-9-33-17-19-12-23-20-15-20-10-24-18-26 0-4 4-10 14-16 2-6 101-2 10-10 15-6 27-6z"/>
+<path fill="#17323b" d="M400 34l168 24 119 2 13 5 35 9 30 14 8 6 9 10 18 27 23 7 23 12 20 20 7 10 7 16 12 34 8 12 9 8 26 54-1 14-6 10 6 22 0 4-8 12 0 6 3 4-1 4-10 6-18 5-11-3-14-6-7-4-3-6-26-14-39-10-18-10-56-18-26-7-69-9-131-27-47-17-53-27-52-13-29-10-32-14-25-14-18-14-15-16-13-20-5-10-8-30 2-12 9-20 102-2 12-10 10-4 29-6zM600 688l14 12 5 10 2 8 12 14 8 16-2 8 2 4-7 12-7 8-16 10-9 10-4 0-12-12-10-6-9-22 0-16 4-8-1-6 5-12 1-8 8-12z"/>
+<path fill="#2d3a3b" d="M400 37l148 21 128 2 52 16 26 10 12 8 9 8 25 33 35 15 8 6 19 20 11 20 10 34 11 18 6 26 7 10 3 8 4 12-2 8-6 8-6 5-100 4-50-15-50-12-118-20-82-16-21-8-79-34-31-8-33-10-25-10-30-14-19-12-19-18-15-20-6-10-7-20-2-10 3-12 9-20 105-2 13-10 6-2z"/>
+<path fill="#43423c" d="M400 40l129 18 135 2 65 20 20 8 10 6 14 12 27 34 27 12 19 16 9 10 10 18 5 12 6 24 7 16 1 14-1 14 2 8-1 8-7 10-8 4-36 6-33 3-100-25-136-22-59-12-105-40-56-16-44-18-21-12-20-16-8-8-18-24-8-20-1-10 2-12 10-20 107-2 15-10 15-4z"/>
+<path fill="#5a4a3c" d="M400 43l57 9 52 6 144 2 78 24 15 6 10 6 14 12 30 37 19 9 21 16 15 20 8 18 4 24 5 16-1 16-7 16-6 8-7 4-26 8-25 4-66-14-34-11-110-15-69-14-21-6-100-36-51-14-35-14-22-12-21-16-27-30-8-18-2-10 2-12 9-18 3-4 109-2 16-10z"/>
+<path fill="#72553c" d="M400 45l46 9 35 4 161 2 81 24 15 6 11 6 16 12 35 42 12 6 19 14 16 20 9 18 5 34 1 6-4 16-13 16-20 10-25 5-20-3-80-21-100-13-69-14-80-24-51-18-49-14-34-14-35-24-20-20-8-10-7-16-3-10 2-10 10-20 3-4 111-2 19-10z"/>
+<path fill="#8a623d" d="M400 50l45 8 186 2 83 24 21 8 27 18 23 26 15 19 25 17 16 20 7 16 4 32-1 8-5 14-6 6-15 12-25 9-100-25-100-13-56-11-86-24-58-20-42-12-30-12-14-8-21-16-21-20-7-8-8-16-2-10 1-10 7-14 7-10 114-2z"/>
+<path fill="#a26e3d" d="M400 56l8 2 211 2 93 26 16 6 21 12 12 10 21 22 18 25 18 13 15 18 9 18 0 30-2 8-7 14-4 4-20 12-9 4-89-22-111-15-63-13-67-18-101-32-32-12-11-6-17-12-9-10-17-14-7-8-7-12-4-12 1-10 7-14 9-12 115-2z"/>
+<path fill="#b47d44" d="M300 60l100-2 208 2 102 28 23 10 23 16 22 22 22 31 12 9 13 16 9 18 1 14-2 18-13 20-20 12-76-18-124-16-39-8-72-18-127-40-24-10-21-14-28-28-8-12-6-14 1-10 13-22 4-4z"/>
+<path fill="#c48e4e" d="M400 58l197 2 103 27 19 7 25 14 21 18 20 24 15 23 19 21 8 16 0 14-4 18-16 20-7 4-47-12-153-19-100-23-80-24-66-22-28-16-20-20-18-26-2-8 1-10 16-26z"/>
+<path fill="#d49f58" d="M400 58l187 2 100 26 25 8 27 14 24 20 19 24 18 29 12 13 8 16-1 14-5 16-4 6-10 9-39-7-61-6-100-12-89-20-84-24-65-22-29-16-22-20-5-8-8-18-2-8 1-8 12-26z"/>
+<path fill="#dba65c" d="M400 58l178 2 109 28 23 8 24 12 14 10 17 16 13 18 18 32 10 12 6 12 0 16-7 16-5 6-54-6-46-2-100-12-64-14-88-24-79-26-26-14-20-16-8-8-10-20-2-10 1-10 5-14 7-10z"/>
+<g fill="none" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" stroke="#e6f4f1" stroke-width=".7" opacity=".45" d="M558 20l14 6 3 4 10 6 15 5 55 7 54 10 111 2 11 6 33 12 9 4 13 14 14 11 20 7 12 6 5 4 12 16 9 8 6 10 17 20 4 12 15 28 59 12 41 11M0 87l2-7 5-6 15-14 156-2 11-10 25-12 5-4 0-4 3-2 14-6M0 278l100 11 5-5 1-10-6-22-54-24-5-8-19-14-2-2-1-8-5-14-14-21M400 40l129 18 135 2 65 20 20 8 10 6 14 12 27 34 27 12 19 16 9 10 10 18 5 12 6 24 7 16 1 14-1 14 2 8-1 8-7 10-8 4-36 6-33 3-100-25-136-22-59-12-105-40-56-16-44-18-21-12-20-16-8-8-18-24-8-20-1-10 2-12 10-20 107-2 15-10 15-4 27-4M400 56l8 2 211 2 93 26 16 6 21 12 12 10 21 22 18 25 18 13 15 18 9 18 0 30-2 8-7 14-4 4-20 12-9 4-89-22-111-15-63-13-67-18-101-32-32-12-11-6-17-12-9-10-17-14-7-8-7-12-4-12 1-10 7-14 9-12 115-2 3-2M400 58l178 2 109 28 23 8 24 12 14 10 17 16 13 18 18 32 10 12 6 12 0 16-7 16-5 6-54-6-46-2-100-12-64-14-88-24-79-26-26-14-20-16-8-8-10-20-2-10 1-10 5-14 7-10 84-2"/>
+<defs><path id="mwtwo" vector-effect="non-scaling-stroke" d="M0 484l24 12 40 26 36 15 100 15 57-2 71-6 72-4 55 14 45 9 100 1 44-4 27-4 11-4 4-4 7-2 7-5 65-9 16-4 19-3 5-5 2-10 11-12 1-12-9-12-25-18-6-10-10-10-3-8-7-12-4-24 2-8-1-4-3-6-9-6-10-10-34-18-100 5-21-9-79-24-56-22-21-10-23-14-100-36-26-12-26-16-21-16-16-18-11-17-11-7-12-12-18-30-3-8 6-16 15-18 106-2 13-10 24-10 48-10 32-3 29 3 69 14 111 16 109 2 28 8 21 10 9 6 10 10 14 24 46 16 23 16 19 28 12 33 43 37 30 50 21 32 6 6 21 12 20 20 15 12 44 41"/><path id="mwmld" vector-effect="non-scaling-stroke" d="M0 164l200-69 100-29 100-14 100 4 100 16 100 25 100 36 100 31 100 21 100-17"/></defs>
+<use href="#mwtwo" stroke="#10242b" stroke-width="3.4" stroke-dasharray="7 4.5"/>
+<use href="#mwtwo" stroke="#fff" stroke-width="2" stroke-dasharray="7 4.5"/>
+<use href="#mwmld" stroke="#10242b" stroke-width="4.4"/>
+<use href="#mwmld" stroke="#fff" stroke-width="2.4"/>
+</g></symbol>
+<symbol id="mwbar" viewBox="0 0 18 1" preserveAspectRatio="none">
+<path fill="#c9fff7" d="M0 .5L1 0V1z"/>
+<path fill="#a1faee" d="M1 0H17V1H1z"/>
+<path fill="#54e3d4" d="M2 0H17V1H2z"/>
+<path fill="#27b8ad" d="M3 0H17V1H3z"/>
+<path fill="#198484" d="M4 0H17V1H4z"/>
+<path fill="#153d49" d="M5 0H17V1H5z"/>
+<path fill="#143742" d="M6 0H17V1H6z"/>
+<path fill="#17323b" d="M7 0H17V1H7z"/>
+<path fill="#2d3a3b" d="M8 0H17V1H8z"/>
+<path fill="#43423c" d="M9 0H17V1H9z"/>
+<path fill="#5a4a3c" d="M10 0H17V1H10z"/>
+<path fill="#72553c" d="M11 0H17V1H11z"/>
+<path fill="#8a623d" d="M12 0H17V1H12z"/>
+<path fill="#a26e3d" d="M13 0H17V1H13z"/>
+<path fill="#b47d44" d="M14 0H17V1H14z"/>
+<path fill="#c48e4e" d="M15 0H17V1H15z"/>
+<path fill="#d49f58" d="M16 0H17V1H16z"/>
+<path fill="#dba65c" d="M18 .5L17 0V1z"/>
+</symbol></svg>
+<svg class="wide" viewBox="0 0 680 356" font-size="15" fill="#e6f4f1" aria-hidden="true">
+<use href="#mw" x="58" y="12" width="536" height="312"/>
+<use href="#mwbar" width="312" height="14" transform="translate(618 324)rotate(-90)"/>
+<path fill="none" stroke="#e6f4f1" d="M58 12h536v312h-536zM58 12h-4M58 90h-4M58 168h-4M58 246h-4M58 324h-4M58 324v4M106.7 324v4M155.5 324v4M204.2 324v4M252.9 324v4M301.6 324v4M350.4 324v4M399.1 324v4M447.8 324v4M496.5 324v4M545.3 324v4M594 324v4M632 306.7h4M632 237.3h4M632 168.0h4M632 98.7h4M632 29.3h4"/>
+<g text-anchor="end">
+<text x="50" y="17.2">0</text>
+<text x="50" y="95.2">100</text>
+<text x="50" y="173.2">200</text>
+<text x="50" y="251.2">300</text>
+<text x="50" y="329.2">400</text>
+</g>
+<g text-anchor="middle">
+<text x="58" y="345">Sep</text>
+<text x="106.7" y="345">Oct</text>
+<text x="155.5" y="345">Nov</text>
+<text x="204.2" y="345">Dec</text>
+<text x="252.9" y="345">Jan</text>
+<text x="301.6" y="345">Feb</text>
+<text x="350.4" y="345">Mar</text>
+<text x="399.1" y="345">Apr</text>
+<text x="447.8" y="345">May</text>
+<text x="496.5" y="345">Jun</text>
+<text x="545.3" y="345">Jul</text>
+<text x="594" y="345">Aug</text>
+<text transform="translate(15 168)rotate(-90)">Pressure (dbar)</text>
+<text x="645" y="311.9">1</text>
+<text x="645" y="242.6">2</text>
+<text x="645" y="173.2">3</text>
+<text x="645" y="103.9">4</text>
+<text x="645" y="34.6">5</text>
+<text transform="translate(670 168)rotate(-90)">dT/dz (°C per 100 dbar)</text>
+<text x="131.1" y="230.2" font-weight="700" paint-order="stroke" stroke="#10242b" stroke-width="3.5" stroke-linejoin="round">2</text></g>
+<text x="584.3" y="60.4" text-anchor="end" font-weight="500" paint-order="stroke" stroke="#10242b" stroke-width="3.5" stroke-linejoin="round">Mixed layer</text>
+</svg>
+<svg class="narrow" viewBox="0 0 320 340" font-size="13" fill="#e6f4f1" aria-hidden="true">
+<use href="#mw" x="50" y="10" width="262" height="238"/>
+<use href="#mwbar" x="55" y="280" width="252" height="9"/>
+<path fill="none" stroke="#e6f4f1" d="M50 10h262v238h-262zM50 10h-4M50 69.5h-4M50 129h-4M50 188.5h-4M50 248h-4M50 248v4M97.6 248v4M145.3 248v4M192.9 248v4M240.5 248v4M288.2 248v4M69 289v4M125 289v4M181 289v4M237 289v4M293 289v4"/>
+<g text-anchor="end">
+<text x="42" y="14.6">0</text>
+<text x="42" y="74.0">100</text>
+<text x="42" y="133.6">200</text>
+<text x="42" y="193.1">300</text>
+<text x="42" y="252.6">400</text>
+</g>
+<g text-anchor="middle">
+<text x="50" y="267">Sep</text>
+<text x="97.6" y="267">Nov</text>
+<text x="145.3" y="267">Jan</text>
+<text x="192.9" y="267">Mar</text>
+<text x="240.5" y="267">May</text>
+<text x="288.2" y="267">Jul</text>
+<text transform="translate(13 129)rotate(-90)">Pressure (dbar)</text>
+<text x="69" y="307">1</text>
+<text x="125" y="307">2</text>
+<text x="181" y="307">3</text>
+<text x="237" y="307">4</text>
+<text x="293" y="307">5</text>
+<text x="181" y="327">dT/dz (°C per 100 dbar)</text>
+<text x="85.7" y="177.0" font-weight="700" paint-order="stroke" stroke="#10242b" stroke-width="3.5" stroke-linejoin="round">2</text></g>
+<text x="307.2" y="37.4" text-anchor="end" font-weight="500" paint-order="stroke" stroke="#10242b" stroke-width="3.5" stroke-linejoin="round">Mixed layer</text>
+</svg>
+      </div>
+     <figcaption>Monthly climatology of the vertical temperature gradient (dT/dz) from Argo profiles that contain the mode water. After late winter (September), the seasonal thermocline caps the low dT/dz layer. The layer then gradually mixes with the water around it and loses its signature by May. Dashed line: 2°C per 100 dbar. Solid line: mixed layer depth. Adapted from <a href="https://doi.org/10.1029/2024JC021226" target="_blank" rel="noopener">Adiwira, Suga &amp; Richards (2024)</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</figcaption>
+    </figure>
+   </article>
   </section>
 
   <section id="publications" data-panel hidden>
