@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-skin="deep">
+<html lang="en" data-skin="aqua">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,7 @@ a{color:var(--link)}
 .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--tabgap,8px);padding:28px 16px 0;max-width:1240px;margin:0 auto}
 .tabs a{display:block;min-height:44px;padding:10px 20px;font:var(--tabfont);color:var(--tabink);text-decoration:none;background:var(--tabbg);border:var(--tabborder);border-radius:var(--tabr,0)}
 .tabs a[aria-current]{background:var(--tabonbg);color:var(--tabonink);border-color:var(--tabonborder,currentColor)}
-.tabs a:focus-visible,.skins button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tabs a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .page{max-width:1180px;margin:0 auto;padding:44px 20px 120px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
 @media(max-width:860px){.page{grid-template-columns:1fr;gap:32px;padding-top:28px}}
 .card{background:var(--cardbg);border:var(--cardborder);border-radius:var(--cardr,0);padding:24px;color:var(--cardink);box-shadow:var(--cardshadow,none);font:var(--cardfont,inherit)}
@@ -41,21 +41,31 @@ main h2{font:var(--h2font);color:var(--head);margin:0 0 14px;line-height:1.05}
 @media(max-width:520px){.tl div{grid-template-columns:1fr;gap:0}.box{--boxpad:20px}}
 [hidden]{display:none!important}
 
-/* Deep layout */
-[data-skin^=deep]{color-scheme:dark;--glow:#0f5a6e;--top:#04303f;--low:#021820;--accent:#5fe6d6;--onink:#032531;
- --bg:radial-gradient(1200px 600px at 70% -10%,var(--glow) 0%,transparent 60%),linear-gradient(var(--top),var(--low) 70%) fixed;--ink:#d8ecf0;--head:#fff;--mute:#9db7bf;--link:var(--accent);--mark:color-mix(in srgb,var(--accent) 24%,transparent);
- --body:400 17px/1.65 "Space Grotesk",system-ui,sans-serif;--tabfont:500 17px "Space Grotesk",sans-serif;--tabbg:rgba(255,255,255,.06);--tabink:#e4eef0;--tabborder:1px solid rgba(255,255,255,.14);--tabr:999px;--tabonbg:var(--accent);--tabonink:var(--onink);--tabonborder:var(--accent);
- --cardbg:rgba(255,255,255,.06);--cardborder:1px solid rgba(255,255,255,.14);--cardr:20px;--cardink:#e0ecef;--photor:14px;--namefont:700 26px/1.1 "Space Grotesk",sans-serif;
- --h2font:700 38px/1.05 "Space Grotesk",sans-serif;--h3font:500 20px/1.2 "Space Grotesk",sans-serif;--boxbg:rgba(255,255,255,.05);--boxborder:1px solid rgba(255,255,255,.12);--boxr:20px}
+/* Black and aqua colors */
+html{color-scheme:dark;--bg:#0b0b0c;--ink:var(--txt);--head:var(--hi);--mute:var(--hi);--link:var(--acc);--accent:var(--hi);--mark:var(--acc);
+ --body:400 17px/1.65 "Space Grotesk",system-ui,sans-serif;--tabfont:500 17px "Space Grotesk",sans-serif;--tabbg:transparent;--tabink:var(--hi);--tabborder:1px solid color-mix(in srgb,var(--acc) 35%,transparent);--tabr:999px;--tabonbg:var(--acc);--tabonink:var(--onacc);--tabonborder:var(--acc);
+ --cardbg:var(--panel);--cardborder:1px solid color-mix(in srgb,var(--acc) 35%,transparent);--cardr:20px;--cardink:var(--txt);--photor:14px;--namefont:700 26px/1.1 "Space Grotesk",sans-serif;
+ --h2font:700 38px/1.05 "Space Grotesk",sans-serif;--h3font:700 20px/1.2 "Space Grotesk",sans-serif;--boxbg:var(--panel);--boxborder:1px solid color-mix(in srgb,var(--acc) 35%,transparent);--boxr:20px}
+html .top{background:var(--panel)}
+html .top .tabs{padding-bottom:20px}
+html .wave{display:block;width:100%;height:46px;margin-bottom:-16px}
+html .me{color:var(--onacc)}
+html .box a{text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}
+[data-skin=aqua]{--panel:#10242b;--acc:#2ec4b6;--hi:#e6f4f1;--onacc:#0b0b0c;--txt:#e6f4f1}
 @media(prefers-reduced-motion:reduce){body{transition:none}}
 </style>
 </head>
 <body>
-<nav class="tabs" aria-label="Sections">
+<div class="top"><nav class="tabs" aria-label="Sections">
  <a href="#about" data-tab="about">About</a>
  <a href="#research" data-tab="research">Research</a>
  <a href="#publications" data-tab="publications">Publications</a>
-</nav>
+</nav></div>
+<svg class="wave" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true">
+ <path d="M0 0H1200V24C1050 46 930 14 760 26S470 46 320 28 110 16 0 32Z" style="fill:var(--hi)"/>
+ <path d="M0 0H1200V16C1050 38 930 6 760 18S470 38 320 20 110 8 0 24Z" style="fill:var(--acc)"/>
+ <path d="M0 0H1200V8C1050 30 930 0 760 10S470 30 320 12 110 0 0 16Z" style="fill:var(--panel)"/>
+</svg>
 
 <div class="page">
  <aside class="card">
@@ -142,6 +152,7 @@ main h2{font:var(--h2font);color:var(--head);margin:0 0 14px;line-height:1.05}
 
 <script>
 {
+
  const tabs=[...document.querySelectorAll('[data-tab]')],panels=[...document.querySelectorAll('[data-panel]')];
  const show=()=>{const id=(location.hash||'#about').slice(1),ok=panels.some(p=>p.id===id)?id:'about';
   panels.forEach(p=>p.hidden=p.id!==ok);tabs.forEach(t=>t.dataset.tab===ok?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'))};
