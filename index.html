@@ -24,7 +24,12 @@ a{color:var(--link)}
 .card .photo img{width:100%;height:100%;object-fit:cover;display:block}
 .card p{margin:0 0 4px}
 .card p:first-of-type{font:var(--namefont);color:var(--head);margin-bottom:8px}
-.card a{color:var(--cardlink,var(--link))}
+.card a{color:var(--cardlink,var(--link));text-decoration:none}
+.card a:hover,.card a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.card{container-type:inline-size}
+.card .mail,.card .links{white-space:nowrap;margin-top:14px}
+.card .mail{font-size:min(15px,6cqw)}
+.card .links{font-size:min(17px,6.8cqw)}
 main h2{font:var(--h2font);color:var(--head);margin:0 0 14px;line-height:1.05}
 .box{background:var(--boxbg);border:var(--boxborder);border-radius:var(--boxr,0);box-shadow:var(--boxshadow,none);padding:var(--boxpad,26px 28px);margin-bottom:36px}
 .box p{margin:0 0 1em}
@@ -73,9 +78,8 @@ html .box a{text-decoration-color:var(--acc);text-decoration-thickness:2px;text-
   <p>Hanani Adiwira</p>
   <p>Postdoctoral Fellow</p>
   <p><a href="https://wpi-aimec.jp/en/member/" target="_blank" rel="noopener">WPI-AIMEC</a>, Tohoku University</p>
-  <p>hanani.adiwira.c1[at]<wbr>tohoku.ac.jp</p>
-  <p><a href="https://scholar.google.com/citations?user=8fM0IagAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></p>
-  <p><a href="https://researchmap.jp/hadiwira/published_papers" target="_blank" rel="noopener">researchmap</a></p>
+  <p class="mail">hanani.adiwira.c1[at]tohoku.ac.jp</p>
+  <p class="links"><a href="https://scholar.google.com/citations?user=8fM0IagAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://researchmap.jp/hadiwira/published_papers" target="_blank" rel="noopener">researchmap</a></p>
  </aside>
 
  <main>
