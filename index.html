@@ -18,6 +18,7 @@ a{color:var(--link)}
 .tabs a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .page{max-width:1180px;margin:0 auto;padding:44px 20px 120px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
 @media(max-width:860px){.page{grid-template-columns:1fr;gap:32px;padding-top:28px}}
+.page.solo{grid-template-columns:minmax(0,840px);justify-content:center}
 .card{background:var(--cardbg);border:var(--cardborder);border-radius:var(--cardr,0);padding:24px;color:var(--cardink);box-shadow:var(--cardshadow,none);font:var(--cardfont,inherit)}
 @media(max-width:860px){.card{max-width:420px;margin:0 auto;width:100%}}
 .card .photo{aspect-ratio:4/5;margin:0 0 18px;border-radius:var(--photor,0);overflow:hidden;border:var(--photoborder,0);box-shadow:var(--photoshadow,none);transform:var(--phototilt,none);background:#ccc}
@@ -260,8 +261,9 @@ html .box a{text-decoration-color:var(--acc);text-decoration-thickness:2px;text-
 <script>
 {
 
- const tabs=[...document.querySelectorAll('[data-tab]')],panels=[...document.querySelectorAll('[data-panel]')];
+ const tabs=[...document.querySelectorAll('[data-tab]')],panels=[...document.querySelectorAll('[data-panel]')],page=document.querySelector('.page'),card=page.querySelector('.card');
  const show=()=>{const id=(location.hash||'#about').slice(1),ok=panels.some(p=>p.id===id)?id:'about';
+  card.hidden=ok!=='about';page.classList.toggle('solo',card.hidden);
   panels.forEach(p=>p.hidden=p.id!==ok);tabs.forEach(t=>t.dataset.tab===ok?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'))};
  tabs.forEach(t=>t.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#'+t.dataset.tab);show();scrollTo(0,0)}));
  addEventListener('hashchange',show);show();
