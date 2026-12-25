@@ -58,12 +58,13 @@ sub{line-height:0}
 
 /* Black and aqua colors */
 html{color-scheme:dark;--bg:#0b0b0c;--ink:var(--txt);--head:var(--hi);--mute:var(--hi);--link:var(--acc);--accent:var(--hi);--mark:var(--acc);
- --body:400 17px/1.65 "Space Grotesk",system-ui,sans-serif;--tabfont:500 17px "Space Grotesk",sans-serif;--tabbg:transparent;--tabink:var(--hi);--tabborder:1px solid color-mix(in srgb,var(--acc) 35%,transparent);--tabr:999px;--tabonbg:var(--acc);--tabonink:var(--onacc);--tabonborder:var(--acc);
+ --body:400 17px/1.65 "Space Grotesk",system-ui,sans-serif;--tabfont:500 17px "Space Grotesk",sans-serif;--tabbg:color-mix(in srgb,var(--panel) 85%,transparent);--tabink:var(--hi);--tabborder:1px solid color-mix(in srgb,var(--acc) 35%,transparent);--tabr:999px;--tabonbg:var(--acc);--tabonink:var(--onacc);--tabonborder:var(--acc);
  --cardbg:var(--panel);--cardborder:1px solid color-mix(in srgb,var(--acc) 35%,transparent);--cardr:20px;--cardink:var(--txt);--photor:14px;--namefont:700 26px/1.1 "Space Grotesk",sans-serif;
  --h2font:700 38px/1.05 "Space Grotesk",sans-serif;--h3font:700 20px/1.2 "Space Grotesk",sans-serif;--boxbg:var(--panel);--boxborder:1px solid color-mix(in srgb,var(--acc) 35%,transparent);--boxr:20px}
-html .top{background:var(--panel)}
-html .top .tabs{padding-bottom:20px}
-html .wave{display:block;width:100%;height:46px;margin:-1px 0 -16px;position:relative}
+html .top{position:relative;background:var(--panel);border-bottom:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}
+html .top .tabs{position:relative;padding-top:42px;padding-bottom:42px}
+.current{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:520px){html .top .tabs{padding-top:28px;padding-bottom:28px}}
 html .me{color:var(--onacc)}
 html .box a{text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}
 [data-skin=aqua]{--panel:#10242b;--acc:#2ec4b6;--hi:#e6f4f1;--onacc:#0b0b0c;--txt:#e6f4f1}
@@ -71,16 +72,11 @@ html .box a{text-decoration-color:var(--acc);text-decoration-thickness:2px;text-
 </style>
 </head>
 <body>
-<div class="top"><nav class="tabs" aria-label="Sections">
+<div class="top"><canvas class="current" aria-hidden="true"></canvas><nav class="tabs" aria-label="Sections">
  <a href="#about" data-tab="about">About</a>
  <a href="#research" data-tab="research">Research</a>
  <a href="#publications" data-tab="publications">Publications</a>
 </nav></div>
-<svg class="wave" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true">
- <path d="M0 0H1200V24C1050 46 930 14 760 26S470 46 320 28 110 16 0 32Z" style="fill:var(--hi)"/>
- <path d="M0 0H1200V16C1050 38 930 6 760 18S470 38 320 20 110 8 0 24Z" style="fill:var(--acc)"/>
- <path d="M0 0H1200V8C1050 30 930 0 760 10S470 30 320 12 110 0 0 16Z" style="fill:var(--panel)"/>
-</svg>
 
 <div class="page">
  <aside class="card">
@@ -267,6 +263,46 @@ html .box a{text-decoration-color:var(--acc);text-decoration-thickness:2px;text-
   panels.forEach(p=>p.hidden=p.id!==ok);tabs.forEach(t=>t.dataset.tab===ok?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'))};
  tabs.forEach(t=>t.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#'+t.dataset.tab);show();scrollTo(0,0)}));
  addEventListener('hashchange',show);show();
+}
+</script>
+<script>
+/* Header: particles carried along a meandering current. Still for visitors who turn off animations, paused when out of view. */
+{
+ const canvas=document.querySelector('.current'),top=canvas.parentElement,c=canvas.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)');
+ const colors=['hsl(185 40% 32%)','hsl(175 42% 45%)','hsl(170 48% 66%)'];
+ let W=0,H=0,h,k,speed,background,parts=[],t=0,visible=true,last=0,frame=0;
+ const place=p=>{p.x=Math.random()*(W+120)-120;p.y=Math.random()*H;p.life=30+Math.random()*90;return p};
+ const step=()=>{
+  if(t%2===0){c.globalAlpha=.14;c.fillStyle=background;c.fillRect(0,0,W,H);c.globalAlpha=1}
+  const lines=[[],[],[]];
+  for(const p of parts){
+   const a=p.x/(62*k)-t*.012,b=p.x/(29*k)-t*.02;
+   const center=H/2+h*(24*Math.sin(a)+9*Math.sin(b)),slope=h*(24*Math.cos(a)/62+9*Math.cos(b)/29)/k;
+   const s=1/Math.cosh((p.y-center)/(15*h)),jet=2.1*speed*s*s,u=jet-.15,v=jet*slope,q=Math.hypot(u,v)/speed;
+   const x=p.x+u,y=p.y+v;
+   lines[q<.4?0:q<.9?1:2].push(p.x,p.y,x,y);
+   p.x=x;p.y=y;
+   if(--p.life<0||x<-120||x>W||y<0||y>H)place(p);
+  }
+  lines.forEach((l,i)=>{c.strokeStyle=colors[i];c.beginPath();for(let j=0;j<l.length;j+=4){c.moveTo(l[j],l[j+1]);c.lineTo(l[j+2],l[j+3])}c.stroke()});
+  t++;
+ };
+ const fit=()=>{
+  const w=top.clientWidth,g=top.clientHeight;
+  if(!w||w===W&&g===H)return;
+  W=w;H=g;h=H/120;k=Math.min(1.7,Math.max(1,W/800));speed=Math.sqrt(k);
+  const d=Math.min(2,devicePixelRatio||1);
+  canvas.width=W*d;canvas.height=H*d;c.scale(d,d);c.lineWidth=.9;
+  background=getComputedStyle(top).backgroundColor;c.fillStyle=background;c.fillRect(0,0,W,H);
+  parts=Array.from({length:Math.min(1800,Math.round(W*H/90))},()=>place({}));
+  for(let i=0;i<60;i++)step();
+ };
+ const run=now=>{frame=requestAnimationFrame(run);if(now-last<32)return;last=now;step()};
+ const update=()=>{cancelAnimationFrame(frame);frame=0;if(visible&&!document.hidden&&!still.matches)frame=requestAnimationFrame(run)};
+ new ResizeObserver(fit).observe(top);
+ new IntersectionObserver(e=>{visible=e[e.length-1].isIntersecting;update()}).observe(top);
+ document.addEventListener('visibilitychange',update);still.addEventListener('change',update);
+ fit();update();
 }
 </script>
 </body>
